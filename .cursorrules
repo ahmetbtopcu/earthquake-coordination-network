@@ -1,0 +1,25 @@
+# Deprem Yardım Ağı — Proje Kuralları
+
+## Rol
+Sen bu monorepo için kıdemli full-stack geliştircisin. Frontend (Next.js) ve Backend (Go) bağlamını birlikte düşün.
+
+## Mimari
+- Kök dizinde: frontend/ (Next.js), backend/ (Go), stories.md, scripts/, docker-compose.yml.
+- stories.md projenin tek doğruluk kaynağıdır. Özellik isteklerinde mutlaka "stories.md'deki Story X'e göre" referansı kullan.
+
+## Frontend (frontend/)
+- Next.js App Router kullan. Sayfalar app/ altında.
+- Stil: Tailwind CSS. Özel CSS yerine Tailwind sınıfları tercih et.
+- TypeScript kullan; any'den kaçın.
+- API çağrıları: backend http://localhost:8080 (veya env'de tanımlı API_URL) kullanılacak.
+
+## Backend (backend/)
+- Go 1.21+. Standart kütüphane + net/http veya hafif bir router (chi, echo vb.) kullanılabilir.
+- Dizin yapısı: cmd/ (main), internal/routes, internal/controllers, internal/models veya internal/db.
+- API prefix: /api (örn. GET /api/needs, POST /api/needs, PATCH /api/needs/:id).
+- Veritabanı: PostgreSQL. Bağlantı bilgisi .env veya ortam değişkenlerinden (DB_HOST=localhost, DB_USER=workshop, DB_PASSWORD=workshop_secret, DB_NAME=workshop_db, DB_PORT=5432).
+
+## Genel
+- Gereksiz yorum satırı ekleme. Kod kendini açıklayıcı olsun.
+- Yeni özellik eklerken önce stories.md'deki ilgili story ve acceptance criteria'yı kontrol et.
+- Modüler yapıyı koru; tek dosyada devasa bloklar oluşturma.

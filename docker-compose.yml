@@ -1,0 +1,27 @@
+# Deprem Yardım Ağı — Yerel Geliştirme Ortamı
+# Kullanım: docker-compose up -d db   (sadece veritabanı)
+# Backend ve Frontend Cursor terminalinden ayrı ayrı çalıştırılır.
+
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: workshop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop_secret
+      POSTGRES_DB: workshop_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - workshop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workshop -d workshop_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  workshop_pgdata:

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Anasayfa ile uyumlu tema — tüm sayfalar */
+:root {
+  --background: #0c1929;
+  --foreground: #e0f2fe;
+  --accent: #22d3ee;
+  --accent-muted: #0e7490;
+  --card: #0f172a;
+  --border: rgba(34, 211, 238, 0.25);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Açılır menü (select) seçenekleri — anasayfa temasına uyumlu */
+select option,
+.select-options-visible option {
+  background: #0f172a;
+  color: #e0f2fe;
+  font-weight: 500;
+  font-size: 1rem;
+}
