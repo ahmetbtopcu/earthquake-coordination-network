@@ -31,7 +31,7 @@ const T = {
     "login.registerLink": "kayıt olun",
     "login.demoToggle": "🎭 Demo hesapları — tüm özellikleri keşfet",
     "login.demoPassword": "Tüm hesaplarda şifre:",
-    "login.demoNote": "Admin hesabı (22222222222) /admin/kriz-masasi ve /admin/kara-liste sayfalarına erişebilir.",
+    "login.demoNote": "Admin account (22222222222) can access /admin/crisis-desk and /admin/blacklist.",
     "login.errorTitle": "Bir sorun oluştu",
     "login.sessionChecking": "Oturum kontrol ediliyor…",
 
@@ -440,7 +440,7 @@ const I18nContext = createContext<I18nCtx>({
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("tr");
+  const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
     const stored = localStorage.getItem(LS_KEY) as Lang | null;
@@ -453,7 +453,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   };
 
   const t = (key: TranslationKey): string =>
-    (T[lang] as Record<string, string>)[key] ?? (T.tr as Record<string, string>)[key] ?? key;
+    (T[lang] as Record<string, string>)[key] ?? (T.en as Record<string, string>)[key] ?? key;
 
   return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>;
 }

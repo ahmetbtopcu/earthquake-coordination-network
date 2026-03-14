@@ -1,4 +1,4 @@
-# Deprem Yardım Ağı — Yerel Geliştirme Ortamı
+# Earthquake Coordination Network — Local Development Environment
 # Kullanım: docker-compose up -d db   (sadece veritabanı)
 # Backend ve Frontend Cursor terminalinden ayrı ayrı çalıştırılır.
 

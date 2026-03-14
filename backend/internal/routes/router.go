@@ -21,12 +21,12 @@ func NewRouter() http.Handler {
 
 	auth := middleware.RequireAuth(sessionStore)
 
-	// Auth (kayıt / giriş)
+	// Auth (register / login)
 	mux.HandleFunc("POST /api/auth/register", authCtrl.Register)
 	mux.HandleFunc("POST /api/auth/login", authCtrl.Login)
 	mux.HandleFunc("GET /api/auth/me", auth(http.HandlerFunc(authCtrl.Me)))
 
-	// İhtiyaçlar: liste herkese açık; ekleme giriş zorunlu (yardım alacak, 1 talep)
+	// Needs: list public; create requires login (recipient, 1 request)
 	mux.HandleFunc("GET /api/needs", needsCtrl.List)
 	mux.Handle("POST /api/needs", auth(http.HandlerFunc(needsCtrl.Create)))
 	mux.HandleFunc("PATCH /api/needs/", needsCtrl.UpdateStatus)

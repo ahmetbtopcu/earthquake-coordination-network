@@ -1,7 +1,7 @@
 {
-  "name": "Deprem Yardım Ağı",
-  "short_name": "Yardım Ağı",
-  "description": "Yardım göndermek veya yardım almak için kayıt olun. Afet anında erişilebilir.",
+  "name": "Earthquake Coordination Network",
+  "short_name": "ECN",
+  "description": "Register to send or receive aid. Accessible during disasters.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fafafa",

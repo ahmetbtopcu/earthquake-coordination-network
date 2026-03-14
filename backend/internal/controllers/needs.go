@@ -27,24 +27,24 @@ func (c *NeedsController) List(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, needs)
 }
 
-// Create adds a new need (POST /api/needs). Giriş zorunlu; sadece yardim_alacak 1 açık talep açabilir.
+// Create adds a new need (POST /api/needs). Login required; only recipient can have 1 open request.
 func (c *NeedsController) Create(w http.ResponseWriter, r *http.Request) {
 	userID, ok := middleware.GetUserID(r.Context())
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Giriş gerekli"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Login required"})
 		return
 	}
 	u, ok := c.userStore.GetByID(userID)
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Kullanıcı bulunamadı"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "User not found"})
 		return
 	}
-	if u.UserType != models.UserTypeAlacak {
-		writeJSON(w, http.StatusForbidden, map[string]string{"error": "Sadece yardım alacak hesabı ile talep oluşturabilirsiniz"})
+		if u.UserType != models.UserTypeRecipient {
+		writeJSON(w, http.StatusForbidden, map[string]string{"error": "Only recipient accounts can create requests"})
 		return
 	}
 	if c.store.CountOpenByUser(userID) >= 1 {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Zaten bir açık yardım talebiniz var. Bir kişi aynı anda yalnızca bir talep açabilir."})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "You already have an open request. One person can only have one open request at a time."})
 		return
 	}
 	var input struct {
@@ -53,11 +53,11 @@ func (c *NeedsController) Create(w http.ResponseWriter, r *http.Request) {
 		Category    string `json:"category"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Geçersiz istek"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid request"})
 		return
 	}
 	if strings.TrimSpace(input.Title) == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Başlık zorunludur"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Title is required"})
 		return
 	}
 	cat := input.Category

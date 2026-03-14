@@ -24,7 +24,7 @@ func RequireAuth(sessions *models.SessionStore) func(http.Handler) http.Handler 
 			}
 			const prefix = "Bearer "
 			if !strings.HasPrefix(auth, prefix) {
-				http.Error(w, `{"error":"Geçersiz token"}`, http.StatusUnauthorized)
+				http.Error(w, `{"error":"Invalid token"}`, http.StatusUnauthorized)
 				w.Header().Set("Content-Type", "application/json")
 				return
 			}

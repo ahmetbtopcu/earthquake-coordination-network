@@ -48,8 +48,8 @@ type Supply = {
 type Warehouse = { id: number; name: string; location: string; status: string };
 type CargoItem = { id: number; supply_id: number; qr_code: string; description: string; status: string; proof_url?: string; delivered_at?: string };
 
-const UserTypeGonderen = "yardim_gonderecek";
-const UserTypeAlacak = "yardim_alacak";
+const UserTypeDonor = "donor";
+const UserTypeRecipient = "recipient";
 
 export default function PanelPage() {
   const router = useRouter();
@@ -88,14 +88,14 @@ export default function PanelPage() {
 
   useEffect(() => {
     if (!getToken()) {
-      router.push("/giris");
+      router.push("/login");
       return;
     }
     fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() })
       .then((res) => {
         if (!res.ok) {
           clearToken();
-          router.push("/giris");
+          router.push("/login");
           return null;
         }
         return res.json();
@@ -402,10 +402,10 @@ export default function PanelPage() {
   }
 
   const { t } = useI18n();
-  const isGonderen = user.user_type === UserTypeGonderen;
-  const isAlacak = user.user_type === UserTypeAlacak;
-  const myOpenNeed = isAlacak ? needs.find((n) => n.user_id === user.id && n.status === "open") : null;
-  const canCreateNeed = isAlacak && !myOpenNeed;
+  const isDonor = user.user_type === UserTypeDonor;
+  const isRecipient = user.user_type === UserTypeRecipient;
+  const myOpenNeed = isRecipient ? needs.find((n) => n.user_id === user.id && n.status === "open") : null;
+  const canCreateNeed = isRecipient && !myOpenNeed;
 
   return (
     <div className="min-h-screen bg-[#0c1929] text-cyan-100">
@@ -420,14 +420,14 @@ export default function PanelPage() {
                   <circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                 </svg>
               </div>
-              <span className="hidden sm:inline text-sm font-semibold text-white">Deprem Yardım Ağı</span>
+              <span className="hidden sm:inline text-sm font-semibold text-white">Earthquake Coordination Network</span>
             </Link>
             <nav className="hidden sm:flex items-center gap-4 text-sm text-cyan-200/90">
               <Link href="/" className="hover:text-cyan-300 transition-colors">{t("nav.home")}</Link>
               <Link href="/panel" className="text-cyan-300 font-semibold border-b border-cyan-400 pb-0.5">{t("nav.panel")}</Link>
               <Link href="/topluluk" className="hover:text-cyan-300 transition-colors">{t("nav.community")}</Link>
               <Link href="/iletisim" className="hover:text-cyan-300 transition-colors">{t("nav.contact")}</Link>
-              {isGonderen && (
+              {isDonor && (
                 <Link href="/surucu" className="hover:text-cyan-300 transition-colors">{t("nav.driverMode")}</Link>
               )}
               {user.is_admin && (
@@ -518,10 +518,10 @@ export default function PanelPage() {
           </div>
         )}
 
-        {isAlacak && (
+        {isRecipient && (
           <section className="mb-8" id="talep-form">
             <h2 className="text-lg font-semibold text-white mb-4">
-              Yardım talebi
+              {t("panel.createNeed")}
             </h2>
             {canCreateNeed ? (
               <form onSubmit={handleCreateNeed} className="p-4 bg-[#0f172a]/90 border border-cyan-800/50 rounded-lg shadow space-y-3">
@@ -600,7 +600,7 @@ export default function PanelPage() {
                   <p className="text-xs text-cyan-400/80 mt-1">Konum: {(myOpenNeed as Need).location}</p>
                 )}
                 <span className="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">
-                  Açık — Yardım bekleniyor
+                  {t("status.open")} — Awaiting aid
                 </span>
               </div>
             )}
@@ -620,7 +620,7 @@ export default function PanelPage() {
               >
                 {t("panel.listTab")}
               </button>
-              {(isGonderen || user.is_admin) && (
+              {(isDonor || user.is_admin) && (
                 <button
                   type="button"
                   onClick={() => setShowTriageView(true)}
@@ -635,8 +635,8 @@ export default function PanelPage() {
             <TriageNeedsView
               needs={needs}
               liteMode={liteMode}
-              onFulfill={isGonderen ? handleFulfill : undefined}
-              isGonderen={isGonderen}
+              onFulfill={isDonor ? handleFulfill : undefined}
+              isDonor={isDonor}
             />
           ) : (
           <>
@@ -688,7 +688,7 @@ export default function PanelPage() {
                         <StatusBadge status={n.status} type="need" />
                       </span>
                     </div>
-                    {isGonderen && n.status === "open" && (
+                    {isDonor && n.status === "open" && (
                       <div className="shrink-0 flex flex-col items-end gap-1">
                         <input
                           type="url"
@@ -729,7 +729,7 @@ export default function PanelPage() {
             {t("panel.suppliesTitle")}
           </h2>
 
-          {isGonderen && (
+          {isDonor && (
             <form onSubmit={handleAddSupply} className="mb-6 p-4 bg-[#0f172a]/90 border border-cyan-800/50 rounded-lg shadow space-y-3">
               <h3 className="text-sm font-medium text-cyan-200">{t("panel.addSupply")}</h3>
               <input
@@ -800,7 +800,7 @@ export default function PanelPage() {
                 disabled={supplySubmitting}
                 className="w-full rounded bg-emerald-500 text-white py-2 font-medium hover:bg-emerald-400 disabled:opacity-50"
               >
-                {supplySubmitting ? "Ekleniyor…" : "Tır / yardım aracı ekle"}
+                {supplySubmitting ? t("panel.supplySubmitting") : t("panel.addSupply")}
               </button>
             </form>
           )}
@@ -847,7 +847,7 @@ export default function PanelPage() {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2 shrink-0">
-                      {isGonderen && s.user_id === user?.id && s.status !== "teslim_edildi" && (
+                      {isDonor && s.user_id === user?.id && s.status !== "teslim_edildi" && (
                         <>
                           <button
                             type="button"
@@ -869,7 +869,7 @@ export default function PanelPage() {
                           </button>
                         </>
                       )}
-                      {isAlacak && s.status === "teslim_edildi" && (
+                      {isRecipient && s.status === "teslim_edildi" && (
                         <button
                           type="button"
                           onClick={() => handleTeslimAldim(s.id)}
@@ -971,7 +971,7 @@ export default function PanelPage() {
                       </button>
                     </div>
                   )}
-                  {isGonderen && s.user_id === user?.id && (
+                  {isDonor && s.user_id === user?.id && (
                     <div className="mt-3 border-t border-cyan-800/50 pt-3">
                       <button
                         type="button"
@@ -1023,7 +1023,7 @@ export default function PanelPage() {
           )}
         </section>
       </main>
-      <BottomNav isGonderen={isGonderen} isAdmin={!!user.is_admin} />
+      <BottomNav isDonor={isDonor} isAdmin={!!user?.is_admin} />
     </div>
   );
 }

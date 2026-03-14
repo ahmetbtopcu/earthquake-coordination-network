@@ -4,7 +4,7 @@ import {
   findUserById,
   listSupplies,
   createSupply,
-  UserTypeGonderen,
+  UserTypeDonor,
 } from "@/lib/store";
 
 function getUserId(request: NextRequest): number | null {
@@ -23,23 +23,23 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const userId = getUserId(request);
   if (userId === null) {
-    return NextResponse.json({ error: "Giriş gerekli" }, { status: 401 });
+    return NextResponse.json({ error: "Login required" }, { status: 401 });
   }
 
   const user = findUserById(userId);
   if (!user) {
-    return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 401 });
+    return NextResponse.json({ error: "User not found" }, { status: 401 });
   }
-  if (user.userType !== UserTypeGonderen) {
+  if (user.userType !== UserTypeDonor) {
     return NextResponse.json(
-      { error: "Sadece yardım gönderecek hesabı ile tır kaydı oluşturabilirsiniz" },
+      { error: "Only donor accounts can create truck registrations" },
       { status: 403 }
     );
   }
 
   try {
     const body = await request.json();
-    const title = String(body.title || "Yardım tırı").trim();
+    const title = String(body.title || "Aid truck").trim();
     const content_summary = String(body.content_summary || "").trim();
     const plaka = String(body.plaka || "").trim();
     const renk = String(body.renk || "").trim();

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Need represents an need card (stories.md). UserID: talebi oluşturan (yardım alacak).
+// Need represents a need card. UserID: request creator (recipient).
 type Need struct {
 	ID          int       `json:"id"`
 	UserID      int       `json:"user_id"`

@@ -27,14 +27,14 @@ export default function Home() {
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             </div>
-            <span className="font-semibold text-white text-lg">Deprem Yardım Ağı</span>
+            <span className="font-semibold text-white text-lg">Earthquake Coordination Network</span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-6 text-sm text-cyan-100/90">
             <Link href="/" className="hover:text-cyan-300 transition-colors">{t("nav.home")}</Link>
             <Link href="/panel" className="hover:text-cyan-300 transition-colors">{t("nav.panel")}</Link>
-            <Link href="/topluluk" className="hover:text-cyan-300 transition-colors">{t("nav.community")}</Link>
-            <Link href="/iletisim" className="hover:text-cyan-300 transition-colors">{t("nav.contact")}</Link>
+            <Link href="/community" className="hover:text-cyan-300 transition-colors">{t("nav.community")}</Link>
+            <Link href="/contact" className="hover:text-cyan-300 transition-colors">{t("nav.contact")}</Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -51,10 +51,10 @@ export default function Home() {
               </>
             ) : (
               <>
-                <Link href="/giris" className="text-cyan-200 hover:text-white text-sm font-medium">
+                <Link href="/login" className="text-cyan-200 hover:text-white text-sm font-medium">
                   {t("nav.login")}
                 </Link>
-                <Link href="/kayit" className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-medium px-4 py-2.5 text-sm transition-colors">
+                <Link href="/register" className="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-medium px-4 py-2.5 text-sm transition-colors">
                   {t("nav.register")}
                 </Link>
               </>
@@ -66,7 +66,7 @@ export default function Home() {
       <main className="relative flex-1 min-h-[calc(100vh-64px)] w-full">
         <Image
           src="/images/anasayfa-gorsel.png"
-          alt="Deprem Yardım Ağı — Afet yönetim platformu, birlikte güçlüyüz"
+          alt="Earthquake Coordination Network — Disaster management platform, stronger together"
           fill
           className="object-cover object-center"
           priority

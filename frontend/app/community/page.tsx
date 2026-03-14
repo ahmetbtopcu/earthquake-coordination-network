@@ -18,7 +18,6 @@ type Post = {
 
 const PHONE_RE = /(?:(?:\+90|0090|0)\s*)?(?:\(?[2-5][0-9]{2}\)?[\s\-]?)[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}/g;
 
-/** Metindeki telefon numaralarını turuncu vurgulu span'e çevirir */
 function highlightPhones(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
   let last = 0;
@@ -37,7 +36,7 @@ function highlightPhones(text: string): React.ReactNode[] {
   return parts;
 }
 
-export default function ToplulukPage() {
+export default function CommunityPage() {
   const { t } = useI18n();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,14 +68,14 @@ export default function ToplulukPage() {
       body: JSON.stringify({ body: body.trim() }),
     })
       .then((res) => {
-        if (!res.ok) return res.json().then((d) => { throw new Error(d.error || "Gönderilemedi."); });
+        if (!res.ok) return res.json().then((d) => { throw new Error(d.error || "Could not post."); });
         return res.json();
       })
       .then((newPost) => {
         setPosts((prev) => [newPost, ...prev]);
         setBody("");
       })
-      .catch((err) => setError(err.message || "Bir hata oluştu."))
+      .catch((err) => setError(err.message || "An error occurred."))
       .finally(() => setSubmitting(false));
   };
 
@@ -117,9 +116,9 @@ export default function ToplulukPage() {
         ) : (
           <div className="rounded-xl bg-cyan-500/10 border border-cyan-700/50 p-4 text-center text-cyan-200">
             {t("community.loginPrompt")}{" "}
-            <Link href="/giris" className="text-cyan-300 hover:underline">{t("community.loginLink")}</Link>
+            <Link href="/login" className="text-cyan-300 hover:underline">{t("community.loginLink")}</Link>
             {" "}{t("community.or")}{" "}
-            <Link href="/kayit" className="text-cyan-300 hover:underline">{t("community.registerLink")}</Link>.
+            <Link href="/register" className="text-cyan-300 hover:underline">{t("community.registerLink")}</Link>.
           </div>
         )}
 
@@ -146,12 +145,12 @@ export default function ToplulukPage() {
                             <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>
-                            Acil İletişim
+                            Emergency Contact
                           </span>
                         )}
                       </div>
                       <time className="text-xs text-cyan-500/80" dateTime={p.created_at}>
-                        {new Date(p.created_at).toLocaleString("tr-TR")}
+                        {new Date(p.created_at).toLocaleString()}
                       </time>
                     </div>
                     <p className="text-cyan-100 whitespace-pre-wrap break-words">
@@ -162,7 +161,7 @@ export default function ToplulukPage() {
                         <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        Bu numaralar AFAD koordinasyon merkezine iletilmektedir.
+                        These numbers are forwarded to the coordination center.
                       </p>
                     )}
                   </li>

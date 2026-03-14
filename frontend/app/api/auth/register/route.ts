@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   createUser,
   createPersistentToken,
-  UserTypeGonderen,
-  UserTypeAlacak,
+  UserTypeDonor,
+  UserTypeRecipient,
 } from "@/lib/store";
 
 export async function POST(request: NextRequest) {
@@ -25,9 +25,9 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    if (userType !== UserTypeGonderen && userType !== UserTypeAlacak) {
+    if (userType !== UserTypeDonor && userType !== UserTypeRecipient) {
       return NextResponse.json(
-        { error: "Hesap türü: yardim_gonderecek veya yardim_alacak olmalıdır" },
+        { error: "Account type must be donor or recipient" },
         { status: 400 }
       );
     }

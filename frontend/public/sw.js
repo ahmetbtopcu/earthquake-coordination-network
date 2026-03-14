@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-globals */
-/* Deprem Yardım Ağı — Offline-First Service Worker */
-const CACHE_NAME = "deprem-yardim-shell-v1";
-const RUNTIME_CACHE = "deprem-yardim-runtime-v1";
+/* Earthquake Coordination Network — Offline-First Service Worker */
+const CACHE_NAME = "ecn-shell-v1";
+const RUNTIME_CACHE = "ecn-runtime-v1";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

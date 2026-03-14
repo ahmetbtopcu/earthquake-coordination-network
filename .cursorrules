@@ -1,25 +1,25 @@
-# Deprem Yardım Ağı — Proje Kuralları
+# Earthquake Coordination Network — Project Rules
 
-## Rol
-Sen bu monorepo için kıdemli full-stack geliştircisin. Frontend (Next.js) ve Backend (Go) bağlamını birlikte düşün.
+## Role
+You are a senior full-stack developer for this monorepo. Consider Frontend (Next.js) and Backend (Go) context together.
 
-## Mimari
-- Kök dizinde: frontend/ (Next.js), backend/ (Go), stories.md, scripts/, docker-compose.yml.
-- stories.md projenin tek doğruluk kaynağıdır. Özellik isteklerinde mutlaka "stories.md'deki Story X'e göre" referansı kullan.
+## Architecture
+- Root: frontend/ (Next.js), backend/ (Go), stories.md, scripts/, docker-compose.yml.
+- stories.md is the single source of truth. Always reference "Story X in stories.md" for feature requests.
 
 ## Frontend (frontend/)
-- Next.js App Router kullan. Sayfalar app/ altında.
-- Stil: Tailwind CSS. Özel CSS yerine Tailwind sınıfları tercih et.
-- TypeScript kullan; any'den kaçın.
-- API çağrıları: backend http://localhost:8080 (veya env'de tanımlı API_URL) kullanılacak.
+- Use Next.js App Router. Pages under app/.
+- Styling: Tailwind CSS. Prefer Tailwind classes over custom CSS.
+- Use TypeScript; avoid any.
+- API calls: backend http://localhost:8080 (or API_URL from env).
 
 ## Backend (backend/)
-- Go 1.21+. Standart kütüphane + net/http veya hafif bir router (chi, echo vb.) kullanılabilir.
-- Dizin yapısı: cmd/ (main), internal/routes, internal/controllers, internal/models veya internal/db.
-- API prefix: /api (örn. GET /api/needs, POST /api/needs, PATCH /api/needs/:id).
-- Veritabanı: PostgreSQL. Bağlantı bilgisi .env veya ortam değişkenlerinden (DB_HOST=localhost, DB_USER=workshop, DB_PASSWORD=workshop_secret, DB_NAME=workshop_db, DB_PORT=5432).
+- Go 1.21+. Standard library + net/http or a lightweight router (chi, echo, etc.).
+- Structure: cmd/ (main), internal/routes, internal/controllers, internal/models or internal/db.
+- API prefix: /api (e.g. GET /api/needs, POST /api/needs, PATCH /api/needs/:id).
+- Database: PostgreSQL. Connection from .env or env vars (DB_HOST=localhost, DB_USER=workshop, DB_PASSWORD=workshop_secret, DB_NAME=workshop_db, DB_PORT=5432).
 
-## Genel
-- Gereksiz yorum satırı ekleme. Kod kendini açıklayıcı olsun.
-- Yeni özellik eklerken önce stories.md'deki ilgili story ve acceptance criteria'yı kontrol et.
-- Modüler yapıyı koru; tek dosyada devasa bloklar oluşturma.
+## General
+- No unnecessary comments. Code should be self-explanatory.
+- Check stories.md for the relevant story and acceptance criteria before adding features.
+- Keep modular structure; avoid large monolithic blocks.

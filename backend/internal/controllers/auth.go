@@ -27,7 +27,7 @@ func NewAuthController(users *models.UserStore, sessions *models.SessionStore) *
 type RegisterRequest struct {
 	TC       string `json:"tc"`
 	Password string `json:"password"`
-	UserType string `json:"user_type"` // yardim_gonderecek | yardim_alacak
+	UserType string `json:"user_type"` // donor | recipient
 }
 
 // LoginRequest giriş isteği.
@@ -53,30 +53,30 @@ type UserResponse struct {
 func (c *AuthController) Register(w http.ResponseWriter, r *http.Request) {
 	var req RegisterRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Geçersiz istek"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid request"})
 		return
 	}
 	req.TC = strings.TrimSpace(req.TC)
 	if len(req.TC) != 11 {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "TC Kimlik No 11 haneli olmalıdır"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "ID number must be 11 digits"})
 		return
 	}
 	if len(req.Password) < 6 {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Şifre en az 6 karakter olmalıdır"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Password must be at least 6 characters"})
 		return
 	}
-	if req.UserType != models.UserTypeGonderen && req.UserType != models.UserTypeAlacak {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "user_type: yardim_gonderecek veya yardim_alacak olmalıdır"})
+	if req.UserType != models.UserTypeDonor && req.UserType != models.UserTypeRecipient {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "user_type must be donor or recipient"})
 		return
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Şifre işlenemedi"})
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Password processing failed"})
 		return
 	}
 	u, ok := c.users.Create(req.TC, string(hash), req.UserType)
 	if !ok {
-		writeJSON(w, http.StatusConflict, map[string]string{"error": "Bu TC Kimlik No ile zaten kayıt yapılmış"})
+		writeJSON(w, http.StatusConflict, map[string]string{"error": "This ID number is already registered"})
 		return
 	}
 	token := generateToken()
@@ -91,17 +91,17 @@ func (c *AuthController) Register(w http.ResponseWriter, r *http.Request) {
 func (c *AuthController) Login(w http.ResponseWriter, r *http.Request) {
 	var req LoginRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Geçersiz istek"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid request"})
 		return
 	}
 	req.TC = strings.TrimSpace(req.TC)
 	u, ok := c.users.GetByTC(req.TC)
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "TC veya şifre hatalı"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Invalid ID or password"})
 		return
 	}
 	if err := bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(req.Password)); err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "TC veya şifre hatalı"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Invalid ID or password"})
 		return
 	}
 	token := generateToken()
@@ -116,12 +116,12 @@ func (c *AuthController) Login(w http.ResponseWriter, r *http.Request) {
 func (c *AuthController) Me(w http.ResponseWriter, r *http.Request) {
 	id, ok := middleware.GetUserID(r.Context())
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Giriş yapılmamış"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Not logged in"})
 		return
 	}
 	u, ok := c.users.GetByID(id)
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Kullanıcı bulunamadı"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "User not found"})
 		return
 	}
 	writeJSON(w, http.StatusOK, UserResponse{ID: u.ID, TC: u.TC, UserType: u.UserType})

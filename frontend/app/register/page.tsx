@@ -1,21 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { API_BASE, setToken, getToken, authHeaders } from "@/lib/api";
 import LangToggle from "@/app/components/LangToggle";
 import { useI18n } from "@/lib/i18n";
 
-const TIP_GONDERECEK = "yardim_gonderecek";
-const TIP_ALACAK = "yardim_alacak";
+const TYPE_DONOR = "donor";
+const TYPE_RECIPIENT = "recipient";
 
-export default function KayitPage() {
+function RegisterForm() {
   const router = useRouter();
   const { t } = useI18n();
   const searchParams = useSearchParams();
-  const tipParam = searchParams.get("tip");
-  const [userType, setUserType] = useState<string>(TIP_ALACAK);
+  const typeParam = searchParams.get("type");
+  const [userType, setUserType] = useState<string>(TYPE_RECIPIENT);
   const [tc, setTc] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,10 +23,9 @@ export default function KayitPage() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
-    if (tipParam === TIP_GONDERECEK || tipParam === TIP_ALACAK) setUserType(tipParam);
-  }, [tipParam]);
+    if (typeParam === TYPE_DONOR || typeParam === TYPE_RECIPIENT) setUserType(typeParam);
+  }, [typeParam]);
 
-  // Zaten giriş yapılmışsa panele yönlendir
   useEffect(() => {
     if (!getToken()) {
       setCheckingSession(false);
@@ -44,11 +43,11 @@ export default function KayitPage() {
     e.preventDefault();
     setError("");
     if (tc.replace(/\D/g, "").length !== 11) {
-      setError("TC Kimlik No 11 haneli olmalıdır");
+      setError("ID number must be 11 digits");
       return;
     }
     if (password.length < 6) {
-      setError("Şifre en az 6 karakter olmalıdır");
+      setError("Password must be at least 6 characters");
       return;
     }
     setLoading(true);
@@ -64,14 +63,14 @@ export default function KayitPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Kayıt tamamlanamadı. Bilgileri kontrol edip tekrar deneyin.");
+        setError(data.error || "Registration failed. Check your details and try again.");
         return;
       }
       setToken(data.token);
       router.push("/panel");
       router.refresh();
-    } catch (err) {
-      setError("Bağlantı zayıf. İnternet bağlantınızı kontrol edin veya sayfayı yenileyip tekrar deneyin.");
+    } catch {
+      setError("Connection weak. Check your internet or refresh and try again.");
     } finally {
       setLoading(false);
     }
@@ -103,9 +102,9 @@ export default function KayitPage() {
           <div className="flex gap-2 mb-6">
             <button
               type="button"
-              onClick={() => setUserType(TIP_GONDERECEK)}
+              onClick={() => setUserType(TYPE_DONOR)}
               className={`flex-1 py-2 rounded-lg border text-sm font-medium transition-colors ${
-                userType === TIP_GONDERECEK
+                userType === TYPE_DONOR
                   ? "border-cyan-500 bg-cyan-500/20 text-cyan-200"
                   : "border-cyan-700/50 text-cyan-400/80 hover:border-cyan-600"
               }`}
@@ -114,9 +113,9 @@ export default function KayitPage() {
             </button>
             <button
               type="button"
-              onClick={() => setUserType(TIP_ALACAK)}
+              onClick={() => setUserType(TYPE_RECIPIENT)}
               className={`flex-1 py-2 rounded-lg border text-sm font-medium transition-colors ${
-                userType === TIP_ALACAK
+                userType === TYPE_RECIPIENT
                   ? "border-emerald-500 bg-emerald-500/20 text-emerald-200"
                   : "border-cyan-700/50 text-cyan-400/80 hover:border-cyan-600"
               }`}
@@ -165,10 +164,22 @@ export default function KayitPage() {
           </form>
           <p className="mt-4 text-sm text-cyan-300/90 text-center">
             {t("register.haveAccount")}{" "}
-            <Link href="/giris" className="text-cyan-300 hover:text-cyan-200 underline">{t("register.loginLink")}</Link>.
+            <Link href="/login" className="text-cyan-300 hover:text-cyan-200 underline">{t("register.loginLink")}</Link>.
           </p>
         </div>
       </main>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#0c1929] text-cyan-100 flex items-center justify-center">
+        <p className="text-cyan-300">Loading…</p>
+      </div>
+    }>
+      <RegisterForm />
+    </Suspense>
   );
 }

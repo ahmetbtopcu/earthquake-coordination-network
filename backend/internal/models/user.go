@@ -5,10 +5,10 @@ import (
 	"time"
 )
 
-// UserType: yardım gönderecek (donor) veya yardım alacak (recipient).
+// UserType: donor (sends aid) or recipient (receives aid).
 const (
-	UserTypeGonderen = "yardim_gonderecek"
-	UserTypeAlacak   = "yardim_alacak"
+	UserTypeDonor     = "donor"
+	UserTypeRecipient = "recipient"
 )
 
 // User — TC ile tek hesap; şifre hash'lenir.
@@ -16,7 +16,7 @@ type User struct {
 	ID        int       `json:"id"`
 	TC        string    `json:"tc"`         // 11 haneli, unique
 	PasswordHash string `json:"-"`          // API'de gönderilmez
-	UserType  string    `json:"user_type"`  // yardim_gonderecek | yardim_alacak
+	UserType  string    `json:"user_type"`  // donor | recipient
 	CreatedAt time.Time `json:"created_at"`
 }
 

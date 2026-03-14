@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 
-type Props = { isGonderen?: boolean; isAdmin?: boolean };
+type Props = { isDonor?: boolean; isAdmin?: boolean };
 
-export default function BottomNav({ isGonderen = false, isAdmin = false }: Props) {
+export default function BottomNav({ isDonor = false, isAdmin = false }: Props) {
   const { t } = useI18n();
 
   const scrollTo = (id: string, fallbackId?: string) => {
@@ -17,7 +17,7 @@ export default function BottomNav({ isGonderen = false, isAdmin = false }: Props
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-cyan-900/50 bg-[#0c1929]/95 backdrop-blur-sm safe-area-pb"
-      aria-label="Ana navigasyon"
+      aria-label="Main navigation"
     >
       <div className="flex justify-around items-center h-14">
         <Link href="/"
@@ -32,20 +32,20 @@ export default function BottomNav({ isGonderen = false, isAdmin = false }: Props
           {t("nav.panel")}
         </button>
 
-        <Link href="/topluluk"
+        <Link href="/community"
           className="flex flex-col items-center justify-center flex-1 py-2 text-xs font-medium text-cyan-300 hover:text-white min-w-0">
           <span className="text-lg mb-0.5" aria-hidden>💬</span>
           {t("nav.community")}
         </Link>
 
-        {isGonderen ? (
-          <Link href="/surucu"
+        {isDonor ? (
+          <Link href="/driver"
             className="flex flex-col items-center justify-center flex-1 py-2 text-xs font-medium text-cyan-300 hover:text-white min-w-0">
             <span className="text-lg mb-0.5" aria-hidden>🚚</span>
             {t("nav.driverMode")}
           </Link>
         ) : (
-          <Link href="/iletisim"
+          <Link href="/contact"
             className="flex flex-col items-center justify-center flex-1 py-2 text-xs font-medium text-cyan-300 hover:text-white min-w-0">
             <span className="text-lg mb-0.5" aria-hidden>📞</span>
             {t("nav.contact")}
@@ -53,7 +53,7 @@ export default function BottomNav({ isGonderen = false, isAdmin = false }: Props
         )}
 
         {isAdmin && (
-          <Link href="/admin/kriz-masasi"
+          <Link href="/admin/crisis-desk"
             className="flex flex-col items-center justify-center flex-1 py-2 text-xs font-medium text-red-300 hover:text-red-200 min-w-0">
             <span className="text-lg mb-0.5" aria-hidden>🛡</span>
             Admin

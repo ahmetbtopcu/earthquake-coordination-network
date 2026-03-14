@@ -32,13 +32,13 @@ export default function TriageNeedsView({
   needs,
   liteMode,
   onFulfill,
-  isGonderen,
+  isDonor,
   getProofUrl,
 }: {
   needs: NeedItem[];
   liteMode: boolean;
   onFulfill?: (id: number) => void;
-  isGonderen?: boolean;
+  isDonor?: boolean;
   getProofUrl?: (id: number) => string;
 }) {
   const [activeTab, setActiveTab] = useState<TriageTab>("kirmizi");
@@ -59,7 +59,7 @@ export default function TriageNeedsView({
   return (
     <div className="space-y-4">
       <p className="text-sm text-cyan-200/90">
-        Yardım ekipleri: talepler aciliyet skoruna göre sıralanır. Kırmızı → önce müdahale.
+        Aid teams: requests sorted by urgency score. Red → first response.
       </p>
 
       <div className="flex gap-2 border-b border-cyan-800/50 pb-2">
@@ -101,7 +101,7 @@ export default function TriageNeedsView({
                     <span className="text-xs text-cyan-300/80">Skor: {n.urgency_score}</span>
                   )}
                 </div>
-                {isGonderen && (
+                {isDonor && (
                   <button
                     type="button"
                     onClick={() => onFulfill?.(n.id)}

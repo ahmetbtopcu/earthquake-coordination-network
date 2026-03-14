@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Deprem Yardım Ağı",
-  description: "Yardım göndermek veya yardım almak için TC ile kayıt olun. Afet anında erişilebilir.",
+  title: "Earthquake Coordination Network",
+  description: "Register to send or receive aid. Accessible during disasters.",
   manifest: "/manifest.json",
   themeColor: "#2563eb",
   viewport: "width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes",
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

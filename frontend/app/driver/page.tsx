@@ -19,7 +19,7 @@ type Supply = {
   warehouse_id?: number;
 };
 
-export default function SurucuPage() {
+export default function DriverPage() {
   const router = useRouter();
   const { t } = useI18n();
   const [userId, setUserId] = useState<number | null>(null);
@@ -28,15 +28,14 @@ export default function SurucuPage() {
   const [updating, setUpdating] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!getToken()) { router.push("/giris"); return; }
+    if (!getToken()) { router.push("/login"); return; }
     Promise.all([
       fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() }).then((r) => (r.ok ? r.json() : null)),
       fetch(`${API_BASE}/api/supplies`, { headers: authHeaders() }).then((r) => (r.ok ? r.json() : [])),
     ])
       .then(([me, data]) => {
-        if (!me) { clearToken(); router.push("/giris"); return; }
-        // Sadece gönderen ve admin erişebilir
-        if (me.user_type !== "yardim_gonderecek" && !me.is_admin) {
+        if (!me) { clearToken(); router.push("/login"); return; }
+        if (me.user_type !== "donor" && !me.is_admin) {
           router.push("/panel");
           return;
         }
@@ -66,7 +65,7 @@ export default function SurucuPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0c1929] flex items-center justify-center">
-        <p className="text-cyan-300">{t ? t("misc.loading") : "Yükleniyor…"}</p>
+        <p className="text-cyan-300">{t("misc.loading")}</p>
       </div>
     );
   }

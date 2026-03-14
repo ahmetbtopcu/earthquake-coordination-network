@@ -3,7 +3,7 @@ import { isLikelySpam } from "./triage";
 
 /** Oturum süresi: 30 gün. Sunucu yeniden başlasa bile token geçerli kalır. */
 const TOKEN_EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;
-const AUTH_SECRET = process.env.AUTH_SECRET || "deprem-yardim-afet-default-secret";
+const AUTH_SECRET = process.env.AUTH_SECRET || "ecn-disaster-default-secret";
 
 function getAuthSecret(): string {
   return AUTH_SECRET;
@@ -52,8 +52,8 @@ export function verifyPersistentToken(token: string): number | undefined {
   return payload.userId;
 }
 
-export const UserTypeGonderen = "yardim_gonderecek";
-export const UserTypeAlacak = "yardim_alacak";
+export const UserTypeDonor = "donor";
+export const UserTypeRecipient = "recipient";
 
 export type User = {
   id: number;
@@ -197,23 +197,23 @@ function seedDemoDataIfEmpty() {
 
   // ── Demo kullanıcılar (şifre: 123456) ──────────────────────────────────────
   // id 1 — Ayşe K. (yardım alacak, Hatay)
-  createUser("11111111111", "123456", UserTypeAlacak);
+  createUser("11111111111", "123456", UserTypeRecipient);
   // id 2 — Kızılay Lojistik (yardım gönderecek)
-  createUser("22222222222", "123456", UserTypeGonderen);
+  createUser("22222222222", "123456", UserTypeDonor);
   // id 3 — AFAD Gönüllüsü (yardım gönderecek)
-  createUser("33333333333", "123456", UserTypeGonderen);
+  createUser("33333333333", "123456", UserTypeDonor);
   // id 4 — Mehmet Y. (yardım alacak, Kahramanmaraş)
-  createUser("44444444444", "123456", UserTypeAlacak);
+  createUser("44444444444", "123456", UserTypeRecipient);
   // id 5 — Şoför: Murat D. (yardım gönderecek) ← Şoför Modu demo
-  createUser("55555555555", "123456", UserTypeGonderen);
+  createUser("55555555555", "123456", UserTypeDonor);
   // id 6 — Şoför: Ali B. (yardım gönderecek) ← Şoför Modu demo
-  createUser("66666666666", "123456", UserTypeGonderen);
+  createUser("66666666666", "123456", UserTypeDonor);
   // id 7 — Fatma Ş. (yardım alacak, Adıyaman)
-  createUser("77777777777", "123456", UserTypeAlacak);
+  createUser("77777777777", "123456", UserTypeRecipient);
   // id 8 — Hasan Ç. (yardım alacak, Malatya)
-  createUser("88888888888", "123456", UserTypeAlacak);
+  createUser("88888888888", "123456", UserTypeRecipient);
   // id 9 — Sivil Gönüllü (yardım gönderecek)
-  createUser("99999999999", "123456", UserTypeGonderen);
+  createUser("99999999999", "123456", UserTypeDonor);
 
   // ── Yardım talepleri (açık + karşılanmış, tüm kategoriler) ─────────────────
   const needs: Need[] = [
@@ -568,7 +568,7 @@ export function createSupply(
   const supply: Supply = {
     id: s.nextSupplyId++,
     user_id: userId,
-    title: title || "Yardım tırı",
+    title: title || "Aid truck",
     content_summary: contentSummary || "",
     plaka: plaka || "",
     renk: renk || "",
@@ -596,13 +596,13 @@ export function updateSupply(
   if (updates.eta !== undefined) supply.eta = updates.eta;
   if (updates.status !== undefined) supply.status = updates.status;
   if (updates.status === "teslim_edildi" && !wasTeslim) {
-    s.users.filter((u) => u.userType === UserTypeAlacak).forEach((u) => {
+    s.users.filter((u) => u.userType === UserTypeRecipient).forEach((u) => {
       s.notifications.push({
         id: s.nextNotificationId++,
         user_id: u.id,
         type: "urun_ulasti",
-        title: "Ürün bölgenize ulaştı",
-        body: `Yardım tırı "${supply.title}" teslim edildi.${supply.current_location ? ` Konum: ${supply.current_location}` : ""}`,
+        title: "Product arrived in your area",
+        body: `Aid truck "${supply.title}" delivered.${supply.current_location ? ` Location: ${supply.current_location}` : ""}`,
         supply_id: supply.id,
         read: false,
         created_at: new Date().toISOString(),

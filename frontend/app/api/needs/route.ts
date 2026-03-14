@@ -5,7 +5,7 @@ import {
   listNeeds,
   createNeed,
   countOpenNeedsByUser,
-  UserTypeAlacak,
+  UserTypeRecipient,
 } from "@/lib/store";
 import { urgencyScore, getTriageBand, type NeedForTriage } from "@/lib/triage";
 
@@ -64,22 +64,22 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const userId = getUserId(request);
   if (userId === null) {
-    return NextResponse.json({ error: "Giriş gerekli" }, { status: 401 });
+    return NextResponse.json({ error: "Login required" }, { status: 401 });
   }
 
   const user = findUserById(userId);
   if (!user) {
-    return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 401 });
+    return NextResponse.json({ error: "User not found" }, { status: 401 });
   }
-  if (user.userType !== UserTypeAlacak) {
+  if (user.userType !== UserTypeRecipient) {
     return NextResponse.json(
-      { error: "Sadece yardım alacak hesabı ile talep oluşturabilirsiniz" },
+      { error: "Only recipient accounts can create requests" },
       { status: 403 }
     );
   }
   if (countOpenNeedsByUser(userId) >= 1) {
     return NextResponse.json(
-      { error: "Zaten bir açık yardım talebiniz var. Bir kişi aynı anda yalnızca bir talep açabilir." },
+      { error: "You already have an open request. One person can only have one open request at a time." },
       { status: 400 }
     );
   }
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
     const location = String(body.location || "").trim();
 
     if (!title) {
-      return NextResponse.json({ error: "Başlık zorunludur" }, { status: 400 });
+      return NextResponse.json({ error: "Title is required" }, { status: 400 });
     }
 
     const need = createNeed(userId, title, description, category, location);
@@ -101,10 +101,10 @@ export async function POST(request: NextRequest) {
     const message = err instanceof Error ? err.message : "";
     if (message === "BLACKLISTED") {
       return NextResponse.json(
-        { error: "Bu hesap kara listede. Yardım talebi açılamaz." },
+        { error: "This account is blacklisted. Cannot create request." },
         { status: 403 }
       );
     }
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 }

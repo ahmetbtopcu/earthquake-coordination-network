@@ -16,12 +16,12 @@ type BlacklistEntry = {
   created_at: string;
 };
 
-export default function KaraListePage() {
+export default function BlacklistPage() {
   const router = useRouter();
   const { t } = useI18n();
   const [list, setList] = useState<BlacklistEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState({ identifier_type: "tc" as "tc" | "user_id" | "phone", identifier_value: "", reason: "Suistimal" });
+  const [form, setForm] = useState({ identifier_type: "tc" as "tc" | "user_id" | "phone", identifier_value: "", reason: "Abuse" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,7 +30,7 @@ export default function KaraListePage() {
       .then((res) => {
         if (!res.ok && res.status === 401) {
           clearToken();
-          router.push("/giris");
+          router.push("/login");
           return [];
         }
         return res.ok ? res.json() : [];
@@ -40,12 +40,11 @@ export default function KaraListePage() {
   };
 
   useEffect(() => {
-    if (!getToken()) { router.push("/giris"); return; }
+    if (!getToken()) { router.push("/login"); return; }
     fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() })
       .then((r) => (r.ok ? r.json() : null))
       .then((me) => {
-        if (!me) { clearToken(); router.push("/giris"); return; }
-        // Sadece admin erişebilir
+        if (!me) { clearToken(); router.push("/login"); return; }
         if (!me.is_admin) { router.push("/panel"); return; }
         fetchList();
         setLoading(false);
@@ -65,18 +64,18 @@ export default function KaraListePage() {
         body: JSON.stringify({
           identifier_type: form.identifier_type,
           identifier_value: form.identifier_value.trim(),
-          reason: form.reason.trim() || "Suistimal",
+          reason: form.reason.trim() || "Abuse",
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Eklenemedi.");
+        setError(data.error || "Could not add.");
         return;
       }
       setForm({ ...form, identifier_value: "" });
       fetchList();
     } catch {
-      setError("Bağlantı hatası.");
+      setError("Connection error.");
     } finally {
       setSubmitting(false);
     }
@@ -95,7 +94,7 @@ export default function KaraListePage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0c1929] flex items-center justify-center">
-        <p className="text-cyan-300">Yükleniyor…</p>
+        <p className="text-cyan-300">{t("admin.loading")}</p>
       </div>
     );
   }
@@ -112,34 +111,34 @@ export default function KaraListePage() {
 
       <main className="mx-auto max-w-2xl px-4 py-6 space-y-6">
         <p className="text-sm text-cyan-200/80">
-          Suistimal veya sahte ihbar yapan TC / kullanıcı / telefon numaralarını buradan sisteme ekleyin. Kara listedekiler talep açamaz ve kendilerine yardım karşılanamaz.
+          {t("admin.blacklistDesc")}
         </p>
 
         <form onSubmit={handleAdd} className="p-4 rounded-xl bg-[#0f172a]/90 border border-cyan-800/50 space-y-3">
-          <h2 className="font-medium text-white">Listeye ekle</h2>
+          <h2 className="font-medium text-white">{t("admin.blacklistAdd")}</h2>
           {error && <p className="text-sm text-amber-300">{error}</p>}
           <div>
-            <label className="block text-sm font-medium text-cyan-200 mb-1">Tür</label>
+            <label className="block text-sm font-medium text-cyan-200 mb-1">{t("admin.blacklistType")}</label>
             <select
               value={form.identifier_type}
               onChange={(e) => setForm((f) => ({ ...f, identifier_type: e.target.value as "tc" | "user_id" | "phone" }))}
               className="w-full rounded-lg border border-cyan-700/50 bg-[#0f172a] text-white px-3 py-2"
             >
-              <option value="tc">TC Kimlik No</option>
-              <option value="user_id">Kullanıcı ID</option>
-              <option value="phone">Telefon</option>
+              <option value="tc">{t("admin.blacklistTypeTc")}</option>
+              <option value="user_id">{t("admin.blacklistTypeUser")}</option>
+              <option value="phone">{t("admin.blacklistTypePhone")}</option>
             </select>
           </div>
           <input
             type="text"
-            placeholder={form.identifier_type === "tc" ? "11 haneli TC" : form.identifier_type === "phone" ? "Telefon numarası" : "Kullanıcı ID"}
+            placeholder={form.identifier_type === "tc" ? "11-digit ID" : form.identifier_type === "phone" ? "Phone number" : "User ID"}
             value={form.identifier_value}
             onChange={(e) => setForm((f) => ({ ...f, identifier_value: e.target.value }))}
             className="w-full rounded-lg border border-cyan-700/50 bg-[#0f172a] text-white placeholder-cyan-500/60 px-3 py-2"
           />
           <input
             type="text"
-            placeholder="Sebep (örn. Sahte ihbar)"
+            placeholder={t("admin.blacklistReason")}
             value={form.reason}
             onChange={(e) => setForm((f) => ({ ...f, reason: e.target.value }))}
             className="w-full rounded-lg border border-cyan-700/50 bg-[#0f172a] text-white placeholder-cyan-500/60 px-3 py-2"
@@ -149,14 +148,14 @@ export default function KaraListePage() {
             disabled={submitting}
             className="w-full rounded-lg bg-red-600 text-white py-2 font-medium hover:bg-red-500 disabled:opacity-50"
           >
-            {submitting ? "Ekleniyor…" : "Kara listeye ekle"}
+            {submitting ? t("admin.blacklistSubmitting") : t("admin.blacklistSubmit")}
           </button>
         </form>
 
         <div>
-          <h2 className="font-medium text-white mb-2">Kayıtlı liste</h2>
+          <h2 className="font-medium text-white mb-2">{t("admin.blacklistList")}</h2>
           {list.length === 0 ? (
-            <p className="text-cyan-400/80 text-sm italic">Henüz kayıt yok.</p>
+            <p className="text-cyan-400/80 text-sm italic">{t("admin.blacklistEmpty")}</p>
           ) : (
             <ul className="space-y-2">
               {list.map((b) => (
@@ -174,7 +173,7 @@ export default function KaraListePage() {
                     onClick={() => handleRemove(b.id)}
                     className="text-sm text-red-300 hover:text-red-200 shrink-0"
                   >
-                    Kaldır
+                    {t("admin.blacklistRemove")}
                   </button>
                 </li>
               ))}

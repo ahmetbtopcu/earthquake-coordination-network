@@ -8,18 +8,18 @@ import LangToggle from "@/app/components/LangToggle";
 import { useI18n } from "@/lib/i18n";
 
 const DEMO_USERS = [
-  { tc: "22222222222", labelKey: "demo.adminLabel" as const, badge: "ADMIN",    badgeColor: "bg-red-600",     featuresEn: ["Crisis Desk & Heat Map", "Blacklist Management", "CSV Export", "Manages all trucks"], featuresTr: ["Kriz Masası & Isı Haritası", "Kara Liste Yönetimi", "CSV/Excel Export", "Tüm tırları görür & yönetir"] },
-  { tc: "33333333333", labelKey: "demo.coord"     as const, badge: "GÖNDEREN", badgeColor: "bg-emerald-700", featuresEn: ["Add & track trucks", "Fulfill needs", "QR cargo logging", "Community posts"],             featuresTr: ["Tır ekleme & takip", "İhtiyaç karşılama", "QR kargo kaydı", "Toplulukta paylaşım"] },
-  { tc: "55555555555", labelKey: "demo.driver1"   as const, badge: "ŞOFÖR",    badgeColor: "bg-amber-700",   featuresEn: ["Driver Mode (one tap)", "2 active trucks en route", "Location & status update"],          featuresTr: ["Şoför Modu (tek dokunuş)", "Yolda 2 aktif tır", "Konum & durum güncelleme"] },
-  { tc: "66666666666", labelKey: "demo.driver2"   as const, badge: "ŞOFÖR",    badgeColor: "bg-amber-700",   featuresEn: ["Driver Mode — different load", "Mobile kitchen + hygiene truck", "Status update"],       featuresTr: ["Şoför Modu — farklı yük tipi", "Seyyar mutfak + hijyen tırı", "Konum güncelleme"] },
-  { tc: "99999999999", labelKey: "demo.volunteer" as const, badge: "GÖNÜLLÜ",  badgeColor: "bg-cyan-700",    featuresEn: ["Individual aid registration", "Community posting", "Send notifications"],                  featuresTr: ["Bireysel yardım kaydı", "Topluluk paylaşımı", "Bildirim gönderme"] },
-  { tc: "11111111111", labelKey: "demo.victim1"   as const, badge: "ALACAK",   badgeColor: "bg-blue-700",    featuresEn: ["Shelter & Food & Medicine request", "Receive notifications", "See fulfilled requests"],    featuresTr: ["Barınak + Gıda + İlaç talebi", "Bildirim alma", "Karşılanan taleplerini görür"] },
-  { tc: "44444444444", labelKey: "demo.victim2"   as const, badge: "ALACAK",   badgeColor: "bg-blue-700",    featuresEn: ["Emergency blood + Equipment", "Triage Red band", "Search & rescue alert"],                 featuresTr: ["Acil kan + Ekipman + Arama Kurtarma", "Triyaj Kırmızı band", "Arama kurtarma bildirimi"] },
-  { tc: "77777777777", labelKey: "demo.victim3"   as const, badge: "ALACAK",   badgeColor: "bg-blue-700",    featuresEn: ["Psychological support request", "Clothing & shelter need", "Adıyaman region"],             featuresTr: ["Psikolojik destek talebi", "Giysi & barınak ihtiyacı", "Adıyaman bölgesi"] },
-  { tc: "88888888888", labelKey: "demo.victim4"   as const, badge: "ALACAK",   badgeColor: "bg-blue-700",    featuresEn: ["Transport & search/rescue", "Malatya region", "Rubble report"],                            featuresTr: ["Nakliye + Arama kurtarma", "Malatya bölgesi", "Enkaz bildirimi"] },
+  { tc: "22222222222", labelKey: "demo.adminLabel" as const, badge: "ADMIN",    badgeColor: "bg-red-600",     featuresEn: ["Crisis Desk & Heat Map", "Blacklist Management", "CSV Export", "Manages all trucks"], featuresTr: ["Crisis Desk & Heat Map", "Blacklist Management", "CSV Export", "Manages all trucks"] },
+  { tc: "33333333333", labelKey: "demo.coord"     as const, badge: "DONOR",    badgeColor: "bg-emerald-700", featuresEn: ["Add & track trucks", "Fulfill needs", "QR cargo logging", "Community posts"],             featuresTr: ["Add & track trucks", "Fulfill needs", "QR cargo logging", "Community posts"] },
+  { tc: "55555555555", labelKey: "demo.driver1"   as const, badge: "DRIVER",   badgeColor: "bg-amber-700",   featuresEn: ["Driver Mode (one tap)", "2 active trucks en route", "Location & status update"],          featuresTr: ["Driver Mode (one tap)", "2 active trucks en route", "Location & status update"] },
+  { tc: "66666666666", labelKey: "demo.driver2"   as const, badge: "DRIVER",   badgeColor: "bg-amber-700",   featuresEn: ["Driver Mode — different load", "Mobile kitchen + hygiene truck", "Status update"],       featuresTr: ["Driver Mode — different load", "Mobile kitchen + hygiene truck", "Status update"] },
+  { tc: "99999999999", labelKey: "demo.volunteer" as const, badge: "VOLUNTEER", badgeColor: "bg-cyan-700",    featuresEn: ["Individual aid registration", "Community posting", "Send notifications"],                  featuresTr: ["Individual aid registration", "Community posting", "Send notifications"] },
+  { tc: "11111111111", labelKey: "demo.victim1"   as const, badge: "RECIPIENT", badgeColor: "bg-blue-700",    featuresEn: ["Shelter & Food & Medicine request", "Receive notifications", "See fulfilled requests"],    featuresTr: ["Shelter & Food & Medicine request", "Receive notifications", "See fulfilled requests"] },
+  { tc: "44444444444", labelKey: "demo.victim2"   as const, badge: "RECIPIENT", badgeColor: "bg-blue-700",    featuresEn: ["Emergency blood + Equipment", "Triage Red band", "Search & rescue alert"],                 featuresTr: ["Emergency blood + Equipment", "Triage Red band", "Search & rescue alert"] },
+  { tc: "77777777777", labelKey: "demo.victim3"   as const, badge: "RECIPIENT", badgeColor: "bg-blue-700",    featuresEn: ["Psychological support request", "Clothing & shelter need"],             featuresTr: ["Psychological support request", "Clothing & shelter need"] },
+  { tc: "88888888888", labelKey: "demo.victim4"   as const, badge: "RECIPIENT", badgeColor: "bg-blue-700",    featuresEn: ["Transport & search/rescue", "Rubble report"],                            featuresTr: ["Transport & search/rescue", "Rubble report"] },
 ];
 
-export default function GirisPage() {
+export default function LoginPage() {
   const router = useRouter();
   const { t, lang } = useI18n();
   const [tc, setTc] = useState("");
@@ -116,11 +116,10 @@ export default function GirisPage() {
           </form>
           <p className="mt-4 text-sm text-cyan-300/90 text-center">
             {t("login.noAccount")}{" "}
-            <Link href="/kayit" className="text-cyan-300 hover:text-cyan-200 underline">{t("login.registerLink")}</Link>.
+            <Link href="/register" className="text-cyan-300 hover:text-cyan-200 underline">{t("login.registerLink")}</Link>.
           </p>
         </div>
 
-        {/* Demo hesapları paneli */}
         <div className="w-full max-w-3xl">
           <button
             type="button"

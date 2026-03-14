@@ -1,5 +1,5 @@
 @echo off
-title Deprem Yardim Agi - Frontend
+title Earthquake Coordination Network - Frontend
 cd /d "%~dp0"
 
 echo.

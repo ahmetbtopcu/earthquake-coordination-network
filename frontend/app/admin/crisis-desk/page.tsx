@@ -7,7 +7,6 @@ import UserChip from "@/app/components/UserChip";
 import LangToggle from "@/app/components/LangToggle";
 import { useI18n } from "@/lib/i18n";
 
-// ─── Canlı Akış Bildirimleri ─────────────────────────────────────────────────
 type LiveEvent = {
   id: number;
   level: "red" | "orange" | "blue" | "green" | "purple";
@@ -19,26 +18,26 @@ type LiveEvent = {
 };
 
 const LIVE_POOL: Omit<LiveEvent, "id" | "ts" | "isNew">[] = [
-  { level: "red",    icon: "🚨", title: "Kritik Talep Geldi",      detail: "Hatay/Antakya — Göçük altında 2 kişi var, arama kurtarma ekibi gerekiyor." },
-  { level: "red",    icon: "🩸", title: "Acil Kan İhtiyacı",       detail: "Kahramanmaraş Devlet Hastanesi — 0 Rh(−) kan grubu stok tükendi." },
-  { level: "red",    icon: "⚠️",  title: "Yeni Yüksek Öncelik",   detail: "Adıyaman/Kahta — 'Donuyoruz, çadır ve battaniye ACIL.' (Triyaj: Kırmızı)" },
-  { level: "orange", icon: "🚚", title: "Tır Konumu Güncellendi",  detail: "06 AKT 302 — Adana girişi, 35. km. Tahmini varış: 2 saat." },
-  { level: "orange", icon: "📦", title: "Depo Kapasitesi Düştü",   detail: "Hatay Hub — Gıda stoku %12'ye geriledi. Yenileme talebi oluşturuldu." },
-  { level: "orange", icon: "🏚", title: "Yeni Barınak Talebi",     detail: "Malatya/Yeşilyurt — 7 kişilik aile, çadır + battaniye." },
-  { level: "blue",   icon: "📞", title: "Yeni İletişim Numarası",  detail: "Topluluktan: 0546 *** ** ** — Antakya'da koordinatör yardımı talep ediyor." },
-  { level: "blue",   icon: "💬", title: "Topluluk Paylaşımı",      detail: "Üye ***7823: 'Nurdağı'nda su dağıtımı başladı, diğer bölgeler bekleniyor.'" },
-  { level: "blue",   icon: "🔁", title: "Tır Yola Çıktı",         detail: "16 SEY 490 plakalı seyyar mutfak Bursa'dan kalktı — hedef Adana Hub." },
-  { level: "green",  icon: "✅", title: "Talep Karşılandı",        detail: "İhtiyaç #7 (İlaç — Kahramanmaraş) AFAD gönüllüsü tarafından karşılandı." },
-  { level: "green",  icon: "🏥", title: "Tır Teslim Edildi",       detail: "35 BEB 220 — Bebek ve anne seti Kahramanmaraş Hub'a teslim edildi." },
-  { level: "green",  icon: "🤝", title: "Yeni Gönüllü Kaydı",     detail: "Saha koordinatörü Mehmet Y. sisteme kayıt oldu (Gönüllü — İzmir)." },
-  { level: "purple", icon: "🛡", title: "Şüpheli Aktivite",        detail: "TC 123****890 aynı anda 3 farklı konumdan talep oluşturmaya çalıştı — bloklandı." },
-  { level: "purple", icon: "📵", title: "Spam Tespit Edildi",      detail: "İhtiyaç #14 anlamsız içerik içeriyor, otomatik olarak Sarı triyaja taşındı." },
-  { level: "orange", icon: "🌐", title: "Bağlantı Uyarısı",       detail: "Hatay bölgesi bazı kullanıcılar çevrimdışı modda çalışıyor, senkronizasyon bekliyor." },
-  { level: "red",    icon: "👶", title: "Çocuk Acil İhtiyacı",     detail: "Samandağ — 'Bebeğimin maması bitti, 3 gündür yiyemedi.' (Triyaj: Kırmızı)" },
-  { level: "green",  icon: "📡", title: "Sistem Sağlığı Normal",   detail: "Tüm API endpoint'leri çalışıyor. Yanıt süresi: 48ms. Aktif bağlantı: 127." },
-  { level: "blue",   icon: "📍", title: "Konum Güncellendi",       detail: "Tır 08 (Ekipman) — Niğde geçti, Adana'ya 80 km kaldı." },
-  { level: "orange", icon: "⏰", title: "Zaman Aşımı Uyarısı",    detail: "İhtiyaç #3 (Su — Antakya) 18 saattir karşılanmadı. Öncelik yükseltildi." },
-  { level: "purple", icon: "🔒", title: "Kara Listeye Eklendi",    detail: "Telefon 0533 *** ** ** suistimal raporu ile kara listeye alındı." },
+  { level: "red",    icon: "🚨", title: "Critical Request Received",      detail: "Region — 2 people under rubble, search and rescue team needed." },
+  { level: "red",    icon: "🩸", title: "Urgent Blood Need",       detail: "Hospital — 0 Rh(−) blood group stock depleted." },
+  { level: "red",    icon: "⚠️",  title: "New High Priority",   detail: "Region — 'We are freezing, tent and blankets URGENT.' (Triage: Red)" },
+  { level: "orange", icon: "🚚", title: "Truck Location Updated",  detail: "06 AKT 302 — Highway entrance, 35 km. ETA: 2 hours." },
+  { level: "orange", icon: "📦", title: "Warehouse Capacity Low",   detail: "Hub — Food stock dropped to 12%. Restock request created." },
+  { level: "orange", icon: "🏚", title: "New Shelter Request",     detail: "Region — Family of 7, tent + blankets needed." },
+  { level: "blue",   icon: "📞", title: "New Contact Number",  detail: "From community: 0546 *** ** ** — Coordinator aid requested." },
+  { level: "blue",   icon: "💬", title: "Community Post",      detail: "Member ***7823: 'Water distribution started, other areas waiting.'" },
+  { level: "blue",   icon: "🔁", title: "Truck Departed",         detail: "16 SEY 490 mobile kitchen departed — destination Hub." },
+  { level: "green",  icon: "✅", title: "Request Fulfilled",        detail: "Need #7 (Medicine) fulfilled by volunteer." },
+  { level: "green",  icon: "🏥", title: "Truck Delivered",       detail: "35 BEB 220 — Baby and mother set delivered to Hub." },
+  { level: "green",  icon: "🤝", title: "New Volunteer Registered",     detail: "Field coordinator registered (Volunteer)." },
+  { level: "purple", icon: "🛡", title: "Suspicious Activity",        detail: "ID 123****890 attempted to create requests from 3 locations — blocked." },
+  { level: "purple", icon: "📵", title: "Spam Detected",      detail: "Need #14 contains meaningless content, moved to Yellow triage." },
+  { level: "orange", icon: "🌐", title: "Connection Warning",       detail: "Some users in region working offline, sync pending." },
+  { level: "red",    icon: "👶", title: "Child Urgent Need",     detail: "Region — 'My baby ran out of formula, 3 days without food.' (Triage: Red)" },
+  { level: "green",  icon: "📡", title: "System Health Normal",   detail: "All API endpoints operational. Response: 48ms. Active connections: 127." },
+  { level: "blue",   icon: "📍", title: "Location Updated",       detail: "Truck 08 (Equipment) — Passed checkpoint, 80 km to destination." },
+  { level: "orange", icon: "⏰", title: "Timeout Warning",    detail: "Need #3 (Water) unmet for 18 hours. Priority raised." },
+  { level: "purple", icon: "🔒", title: "Added to Blacklist",    detail: "Phone 0533 *** ** ** added to blacklist for abuse report." },
 ];
 
 type Stats = {
@@ -66,7 +65,7 @@ type SharedPhone = {
   created_at: string;
 };
 
-export default function KrizMasasiPage() {
+export default function CrisisDeskPage() {
   const { t } = useI18n();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -74,7 +73,6 @@ export default function KrizMasasiPage() {
   const [sharedPhones, setSharedPhones] = useState<SharedPhone[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // ── Canlı akış ──────────────────────────────────────────────────────────────
   const [liveEvents, setLiveEvents] = useState<LiveEvent[]>([]);
   const [unreadLive, setUnreadLive] = useState(0);
   const [livePaused, setLivePaused] = useState(false);
@@ -91,7 +89,6 @@ export default function KrizMasasiPage() {
     const ev: LiveEvent = { ...item, id: liveIdRef.current++, ts: new Date(), isNew: true };
     setLiveEvents((prev) => [ev, ...prev].slice(0, 30));
     setUnreadLive((n) => n + 1);
-    // 4 saniye sonra "new" animasyonunu kaldır
     setTimeout(() => {
       setLiveEvents((prev) => prev.map((e) => e.id === ev.id ? { ...e, isNew: false } : e));
     }, 4000);
@@ -99,7 +96,6 @@ export default function KrizMasasiPage() {
 
   useEffect(() => {
     if (!allowed) return;
-    // İlk yüklemede 3 geçmiş olay hemen ekle
     for (let i = 0; i < 3; i++) {
       const item = LIVE_POOL[(poolIndexRef.current + i) % LIVE_POOL.length];
       const ago = new Date(Date.now() - (3 - i) * 4 * 60_000);
@@ -107,7 +103,6 @@ export default function KrizMasasiPage() {
     }
     poolIndexRef.current = (poolIndexRef.current + 3) % LIVE_POOL.length;
 
-    // Rastgele aralıklarla yeni bildirim üret (12–35 saniye arası)
     const scheduleNext = () => {
       const delay = 12_000 + Math.random() * 23_000;
       return setTimeout(() => {
@@ -190,13 +185,12 @@ export default function KrizMasasiPage() {
           <div className="flex items-center gap-3">
             <h1 className="font-semibold text-white">{t("admin.crisisTitle")}</h1>
             <UserChip />
-            {/* Canlı sinyal */}
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-emerald-300 font-medium">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
               </span>
-              CANLI
+              LIVE
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -207,10 +201,10 @@ export default function KrizMasasiPage() {
                 onClick={() => setUnreadLive(0)}
                 className="relative inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-200 hover:bg-red-500/30 transition-colors"
               >
-                <span className="font-bold">{unreadLive}</span> yeni olay
+                <span className="font-bold">{unreadLive}</span> new events
               </button>
             )}
-            <Link href="/admin/kara-liste" className="text-sm text-cyan-300 hover:text-cyan-200">{t("nav.blacklist")}</Link>
+            <Link href="/admin/blacklist" className="text-sm text-cyan-300 hover:text-cyan-200">{t("nav.blacklist")}</Link>
             <Link href="/panel" className="text-sm text-cyan-300 hover:text-cyan-200">{t("nav.panel")}</Link>
           </div>
         </div>
@@ -218,39 +212,38 @@ export default function KrizMasasiPage() {
 
       <main className="mx-auto max-w-5xl px-4 py-6 space-y-8">
         <p className="text-sm text-cyan-200/80">
-          Saha koordinatörü ve kriz masası görünümü — istatistikler, ısı haritası, canlı aktivite akışı.
+          Field coordinator and crisis desk view — statistics, heat map, live activity stream.
         </p>
 
         {stats && (
           <section>
-            <h2 className="text-lg font-semibold text-white mb-4">Özet</h2>
+            <h2 className="text-lg font-semibold text-white mb-4">Summary</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-4 rounded-xl bg-red-500/15 border border-red-500/40">
                 <p className="text-2xl font-bold text-red-300">{stats.needs_open}</p>
-                <p className="text-sm text-red-200/80">Açık talep</p>
+                <p className="text-sm text-red-200/80">{t("admin.statsOpen")}</p>
               </div>
               <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40">
                 <p className="text-2xl font-bold text-emerald-300">{stats.needs_fulfilled}</p>
-                <p className="text-sm text-emerald-200/80">Karşılanan</p>
+                <p className="text-sm text-emerald-200/80">{t("admin.statsFulfilled")}</p>
               </div>
               <div className="p-4 rounded-xl bg-cyan-500/15 border border-cyan-500/40">
                 <p className="text-2xl font-bold text-cyan-300">{stats.supplies_yolda}</p>
-                <p className="text-sm text-cyan-200/80">Tır yolda</p>
+                <p className="text-sm text-cyan-200/80">Trucks en route</p>
               </div>
               <div className="p-4 rounded-xl bg-[#0f172a] border border-cyan-700/50">
                 <p className="text-2xl font-bold text-cyan-200">{stats.warehouses_count}</p>
-                <p className="text-sm text-cyan-300/80">Depo / Hub</p>
+                <p className="text-sm text-cyan-300/80">Warehouse / Hub</p>
               </div>
             </div>
             <div className="mt-2 flex gap-2 text-sm text-cyan-400/80">
-              <span>Toplam talep: {stats.needs_total}</span>
-              <span>Teslim edilen tır: {stats.supplies_teslim_edildi}</span>
-              <span>Kara listede: {stats.blacklist_count}</span>
+              <span>Total requests: {stats.needs_total}</span>
+              <span>Delivered trucks: {stats.supplies_teslim_edildi}</span>
+              <span>Blacklisted: {stats.blacklist_count}</span>
             </div>
           </section>
         )}
 
-        {/* ── Canlı Aktivite Akışı ────────────────────────────────────────── */}
         <section>
           <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
             <h2 className="text-lg font-semibold text-white flex items-center gap-2">
@@ -258,23 +251,22 @@ export default function KrizMasasiPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
               </span>
-              Canlı Aktivite Akışı
-              <span className="text-xs font-normal text-cyan-400/70">(her 12–35 sn)</span>
+              Live Activity Stream
+              <span className="text-xs font-normal text-cyan-400/70">(every 12–35 sec)</span>
             </h2>
             <button
               type="button"
               onClick={() => { setLivePaused((v) => !v); setUnreadLive(0); }}
               className={`text-xs px-3 py-1 rounded-full border transition-colors ${livePaused ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/30" : "bg-slate-500/20 border-slate-500/40 text-slate-300 hover:bg-slate-500/30"}`}
             >
-              {livePaused ? "▶ Devam Ettir" : "⏸ Duraklat"}
+              {livePaused ? "▶ Resume" : "⏸ Pause"}
             </button>
           </div>
 
           <div className="rounded-xl border border-cyan-800/50 bg-[#080f1a] overflow-hidden">
-            {/* Kaydırılabilir akış listesi */}
             <div className="divide-y divide-cyan-900/40 max-h-72 overflow-y-auto">
               {liveEvents.length === 0 ? (
-                <p className="p-4 text-sm text-cyan-500/70 italic">Sistem başlatılıyor…</p>
+                <p className="p-4 text-sm text-cyan-500/70 italic">System starting…</p>
               ) : (
                 liveEvents.map((ev) => {
                   const s = levelStyle[ev.level];
@@ -288,36 +280,35 @@ export default function KrizMasasiPage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-semibold text-white">{ev.title}</span>
                           {ev.isNew && (
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${s.badge}`}>YENİ</span>
+                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${s.badge}`}>NEW</span>
                           )}
                         </div>
                         <p className="text-xs text-cyan-200/70 mt-0.5 leading-relaxed">{ev.detail}</p>
                       </div>
                       <time className="shrink-0 text-[11px] text-cyan-500/60 mt-0.5">
-                        {ev.ts.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                        {ev.ts.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                       </time>
                     </div>
                   );
                 })
               )}
             </div>
-            {/* Alt durum çubuğu */}
             <div className="px-4 py-2 bg-[#040a12] border-t border-cyan-900/40 flex items-center justify-between text-[11px] text-cyan-500/60">
-              <span>{liveEvents.length} olay kaydedildi</span>
-              <span className={livePaused ? "text-amber-400" : "text-emerald-400"}>{livePaused ? "⏸ Duraklatıldı" : "● Canlı izleniyor"}</span>
+              <span>{liveEvents.length} events recorded</span>
+              <span className={livePaused ? "text-amber-400" : "text-emerald-400"}>{livePaused ? "⏸ Paused" : "● Live"}</span>
             </div>
           </div>
         </section>
 
         {heatmap && (
           <section>
-            <h2 className="text-lg font-semibold text-white mb-4">Isı haritası — İhtiyaç yoğunluğu</h2>
+            <h2 className="text-lg font-semibold text-white mb-4">{t("admin.heatmapTitle")}</h2>
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-sm font-medium text-cyan-200 mb-2">Kategoriye göre (açık talepler)</h3>
+                <h3 className="text-sm font-medium text-cyan-200 mb-2">By category (open requests)</h3>
                 <div className="space-y-2">
                   {categories.length === 0 ? (
-                    <p className="text-cyan-400/70 text-sm italic">Veri yok</p>
+                    <p className="text-cyan-400/70 text-sm italic">No data</p>
                   ) : (
                     categories.map(([cat, count]) => (
                       <div key={cat} className="flex items-center gap-2">
@@ -335,10 +326,10 @@ export default function KrizMasasiPage() {
                 </div>
               </div>
               <div>
-                <h3 className="text-sm font-medium text-cyan-200 mb-2">Konuma göre (açık talepler, ilk 20)</h3>
+                <h3 className="text-sm font-medium text-cyan-200 mb-2">By location (open requests, top 20)</h3>
                 <ul className="space-y-1.5">
                   {heatmap.by_location.length === 0 ? (
-                    <li className="text-cyan-400/70 text-sm italic">Veri yok</li>
+                    <li className="text-cyan-400/70 text-sm italic">No data</li>
                   ) : (
                     heatmap.by_location.map(({ location, count }) => (
                       <li key={location} className="flex justify-between text-sm">
@@ -353,12 +344,11 @@ export default function KrizMasasiPage() {
           </section>
         )}
 
-        {/* ── Paylaşılan İletişim Numaraları ──────────────────────────────── */}
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-white flex items-center gap-2">
               <span className="text-orange-400">📞</span>
-              Topluluktan Paylaşılan İletişim Numaraları
+              Shared Contact Numbers from Community
               {sharedPhones.length > 0 && (
                 <span className="ml-1 text-xs font-bold px-2 py-0.5 rounded-full bg-orange-500/30 text-orange-200 border border-orange-500/40">
                   {sharedPhones.length}
@@ -370,12 +360,12 @@ export default function KrizMasasiPage() {
               onClick={fetchPhones}
               className="text-xs text-cyan-400 hover:text-cyan-200 border border-cyan-700/50 rounded px-2 py-1 transition-colors"
             >
-              Yenile
+              Refresh
             </button>
           </div>
 
           {sharedPhones.length === 0 ? (
-            <p className="text-sm text-cyan-400/70 italic">Henüz telefon numarası paylaşılmamış.</p>
+            <p className="text-sm text-cyan-400/70 italic">No phone numbers shared yet.</p>
           ) : (
             <div className="space-y-3">
               {sharedPhones.map((entry, i) => (
@@ -384,7 +374,7 @@ export default function KrizMasasiPage() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono font-bold text-orange-200 text-sm tracking-wide">{entry.phone}</span>
                       <span className="text-xs text-cyan-400/70">— {entry.author_label}</span>
-                      <span className="text-xs text-cyan-400/50">{new Date(entry.created_at).toLocaleString("tr-TR")}</span>
+                      <span className="text-xs text-cyan-400/50">{new Date(entry.created_at).toLocaleString()}</span>
                     </div>
                     <p className="mt-1 text-xs text-cyan-200/70 italic">"{entry.body_snippet}"</p>
                   </div>
@@ -393,7 +383,7 @@ export default function KrizMasasiPage() {
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      AFAD 1220'ye iletildi
+                      Forwarded to 1220
                     </span>
                   </div>
                 </div>
@@ -401,21 +391,19 @@ export default function KrizMasasiPage() {
             </div>
           )}
 
-          {/* Uyarı notu */}
           <div className="mt-4 p-3 rounded-lg bg-blue-900/30 border border-blue-700/40 text-xs text-blue-200/80 flex gap-2">
             <span className="shrink-0 text-blue-400 mt-0.5">ℹ</span>
             <span>
-              Topluluk bölümünde paylaşılan tüm iletişim numaraları sistem tarafından otomatik olarak algılanmakta ve
-              <strong className="text-blue-200"> AFAD (1220)</strong>,{" "}
-              <strong className="text-blue-200">112 Acil</strong> ve{" "}
-              <strong className="text-blue-200">Kızılay Afet Hattı (168)</strong> koordinasyon merkezlerine anlık olarak iletilmektedir.
-              Kriz masası koordinatörleri bu numaralar üzerinden saha ekiplerini yönlendirebilir.
+              All contact numbers shared in the community section are automatically detected and forwarded to
+              <strong className="text-blue-200"> 1220</strong>,{" "}
+              <strong className="text-blue-200">112 Emergency</strong> and coordination centers.
+              Crisis desk coordinators can direct field teams via these numbers.
             </span>
           </div>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-4">Dışa aktarma</h2>
+          <h2 className="text-lg font-semibold text-white mb-4">Export</h2>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -426,13 +414,13 @@ export default function KrizMasasiPage() {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "ihtiyaclar.csv";
+                a.download = "needs.csv";
                 a.click();
                 URL.revokeObjectURL(url);
               }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-500"
             >
-              İhtiyaç listesi (CSV)
+              {t("admin.exportNeeds")}
             </button>
             <button
               type="button"
@@ -443,13 +431,13 @@ export default function KrizMasasiPage() {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "tirlar.csv";
+                a.download = "trucks.csv";
                 a.click();
                 URL.revokeObjectURL(url);
               }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-500"
             >
-              Tır listesi (CSV)
+              {t("admin.exportSupplies")}
             </button>
           </div>
         </section>

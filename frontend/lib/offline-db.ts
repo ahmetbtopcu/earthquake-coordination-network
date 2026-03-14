@@ -3,7 +3,7 @@
  * İhtiyaç/liste verisi ve bekleyen işlemler cihazda saklanır.
  */
 
-const DB_NAME = "deprem-yardim-offline";
+const DB_NAME = "ecn-offline";
 const DB_VERSION = 1;
 const STORE_CACHE = "cache";
 const STORE_QUEUE = "sync_queue";

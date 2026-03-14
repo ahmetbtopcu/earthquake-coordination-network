@@ -4,7 +4,7 @@ import {
   findUserById,
   findSupplyById,
   createNotification,
-  UserTypeAlacak,
+  UserTypeRecipient,
 } from "@/lib/store";
 
 function getUserId(request: NextRequest): number | null {
@@ -18,16 +18,16 @@ function getUserId(request: NextRequest): number | null {
 export async function POST(request: NextRequest) {
   const userId = getUserId(request);
   if (userId === null) {
-    return NextResponse.json({ error: "Giriş gerekli" }, { status: 401 });
+    return NextResponse.json({ error: "Login required" }, { status: 401 });
   }
 
   const user = findUserById(userId);
   if (!user) {
-    return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 401 });
+    return NextResponse.json({ error: "User not found" }, { status: 401 });
   }
-  if (user.userType !== UserTypeAlacak) {
+  if (user.userType !== UserTypeRecipient) {
     return NextResponse.json(
-      { error: "Sadece yardım alacak hesabı teslim aldım bildirimi gönderebilir" },
+      { error: "Only recipient accounts can send delivery confirmation" },
       { status: 403 }
     );
   }
@@ -35,19 +35,19 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}));
   const supplyId = typeof body.supply_id === "number" ? body.supply_id : parseInt(String(body.supply_id || ""), 10);
   if (Number.isNaN(supplyId)) {
-    return NextResponse.json({ error: "supply_id gerekli" }, { status: 400 });
+    return NextResponse.json({ error: "supply_id required" }, { status: 400 });
   }
 
   const supply = findSupplyById(supplyId);
   if (!supply) {
-    return NextResponse.json({ error: "Tır kaydı bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Truck record not found" }, { status: 404 });
   }
 
   createNotification(
     supply.user_id,
     "teslim_aldim",
-    "Ürünü teslim aldım",
-    `Yardım alan taraf ürünü teslim aldı: "${supply.title}" (Plaka: ${supply.plaka || "—"})`,
+    "Delivery received",
+    `Recipient confirmed delivery: "${supply.title}" (Plate: ${supply.plaka || "—"})`,
     supply.id
   );
 

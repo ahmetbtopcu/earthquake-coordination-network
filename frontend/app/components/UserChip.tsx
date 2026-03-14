@@ -28,7 +28,7 @@ export default function UserChip() {
   if (me.is_admin) {
     roleLabel = t("role.admin");
     roleColor = "bg-red-600";
-  } else if (me.user_type === "yardim_gonderecek") {
+  } else if (me.user_type === "donor") {
     roleLabel = t("role.sender");
     roleColor = "bg-emerald-700";
   } else {
